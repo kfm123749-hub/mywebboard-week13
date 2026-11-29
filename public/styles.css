@@ -10,3 +10,15 @@ input { min-width: 0; margin-bottom: .35rem; }
 .actions { display: flex; gap: .6rem; margin-top: .75rem; }
 button[type="submit"] { background: #174b91; border-color: #174b91; color: #fff; }
 .notice { padding: .75rem; background: #eef4ff; }
+main:has(.practice-results) { max-width: 72rem; }
+.practice-results { display: grid; gap: 1rem; }
+.practice-results section { min-width: 0; padding: 1rem; border: 1px solid #d9e1eb; border-radius: 8px; }
+.practice-results h2 { margin-top: 0; font-size: 1.2rem; }
+.practice-results section > a { display: inline-block; margin-top: 1rem; }
+.practice-results table { width: 100%; border-collapse: collapse; }
+.practice-results caption { margin-bottom: .5rem; text-align: left; font-weight: 600; }
+.practice-results th, .practice-results td { padding: .4rem .5rem; border-bottom: 1px solid #d9e1eb; text-align: left; }
+@media (min-width: 56rem) {
+  .practice-results { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+}
+
