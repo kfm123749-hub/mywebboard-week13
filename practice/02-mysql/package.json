@@ -1,0 +1,15 @@
+{
+  "name": "week13-mysql",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "dbtest.js",
+  "scripts": {
+    "db:callback": "node dbtest.js",
+    "db:promise": "node dbtest2.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.24.6"
+  }
+}
