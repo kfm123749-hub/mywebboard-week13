@@ -2,7 +2,8 @@ require('dotenv').config();
 
 const express = require('express');
 const path = require('node:path');
-const userRoutes = require('./routes/userRoutes');
+const { router: userRoutes, exampleUsers, registrationResult } = require('./routes/userRoutes');
+const loadPracticeResults = require('./db/practiceResults');
 
 const app = express();
 
@@ -12,7 +13,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json({ limit: '16kb' }));
 app.use(express.urlencoded({ extended: true, limit: '16kb' }));
 
-app.get('/', (req, res) => res.render('home'));
+const homeData = { users: exampleUsers, sql: loadPracticeResults() };
+
+app.route('/')
+  .get((req, res) => res.render('home', homeData))
+  .post((req, res) => {
+    const { status, notice } = registrationResult(req.body);
+    res.status(status).render('home', { ...homeData, notice });
+  });
 app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
 app.use('/users', userRoutes);
 
