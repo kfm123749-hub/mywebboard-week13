@@ -1,0 +1,24 @@
+<%- include('head', { title: '회원가입 실습' }) %>
+  <h1>회원가입 실습</h1>
+  <p>실습용 예시 값을 입력해 폼 전송을 확인하세요. 데이터는 저장하지 않습니다.</p>
+  <% if (typeof notice !== 'undefined') { %>
+    <p class="notice" role="status"><%= notice %></p>
+  <% } %>
+  <form action="/users/reg" method="post" autocomplete="off">
+    <label for="userid">아이디</label>
+    <input id="userid" name="userid" maxlength="20" required>
+    <label for="passwd">암호</label>
+    <input type="password" id="passwd" name="passwd" autocomplete="new-password" maxlength="128" required>
+    <label for="name">이름</label>
+    <input id="name" name="name" maxlength="20" required>
+    <label for="email">이메일</label>
+    <input type="email" id="email" name="email" maxlength="50" required>
+    <div class="actions">
+      <button type="reset">초기화</button>
+      <button type="submit">전송 확인</button>
+    </div>
+  </form>
+  </main>
+</body>
+</html>
+
