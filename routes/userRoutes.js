@@ -10,15 +10,20 @@ router.get('/', (req, res) => {
   res.render('users', { users: exampleUsers });
 });
 
+function registrationResult(body) {
+  const required = ['userid', 'passwd', 'name', 'email'];
+  if (required.some(field => typeof body?.[field] !== 'string' || !body[field].trim())) {
+    return { status: 400, notice: '모든 입력칸에 실습용 예시 값을 입력해 주세요.' };
+  }
+  return { status: 501, notice: '폼 전송을 확인했습니다. 회원 정보 저장은 후속 실습입니다.' };
+}
+
 router.route('/reg')
   .get((req, res) => res.render('register'))
   .post((req, res) => {
-    const required = ['userid', 'passwd', 'name', 'email'];
-    if (required.some(field => typeof req.body?.[field] !== 'string' || !req.body[field].trim())) {
-      return res.status(400).render('register', { notice: '모든 입력칸에 실습용 예시 값을 입력해 주세요.' });
-    }
-    // 13주차 영상의 구현 범위는 여기까지다.
-    return res.status(501).render('register', { notice: '폼 전송을 확인했습니다. 회원 정보 저장은 후속 실습입니다.' });
+    const { status, notice } = registrationResult(req.body);
+    res.status(status).render('register', { notice });
   });
 
-module.exports = router;
+module.exports = { router, exampleUsers, registrationResult };
+
