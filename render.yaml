@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: mywebboard-week13
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+
