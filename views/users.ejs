@@ -1,10 +1,6 @@
 <%- include('head', { title: '사용자 목록 예제' }) %>
   <h1>사용자 목록 예제</h1>
-  <ul>
-    <% users.forEach(user => { %>
-      <li><%= user.name %> · <%= user.email %></li>
-    <% }); %>
-  </ul>
+  <%- include('userList', { users }) %>
   </main>
 </body>
 </html>
